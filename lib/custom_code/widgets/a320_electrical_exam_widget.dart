@@ -2,7 +2,7 @@
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/custom_code/widgets/index.dart'; // Imports other custom widgets
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
@@ -23,22 +23,23 @@ class A320ElectricalExamWidget extends StatefulWidget {
       _A320ElectricalExamWidgetState();
 }
 
-class Question {
+class _ElectricalQuestion {
   final String qText;
   final List<String> options;
   final int correctIndex;
 
-  Question(this.qText, this.options, this.correctIndex);
+  _ElectricalQuestion(this.qText, this.options, this.correctIndex);
 }
 
-class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
-  // --- 76 Electrical Questions Data ---
-  final List<Question> allQuestions = [
-    Question(
+class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget>
+    with TickerProviderStateMixin {
+  // --- 76 Electrical Questions Data (Exact Original Questions, Options & Answers) ---
+  final List<_ElectricalQuestion> allQuestions = [
+    _ElectricalQuestion(
         "1) The engine generators and APU generator are rated at _____ KVA.",
         ["50", "70", "90", "110"],
         2),
-    Question(
+    _ElectricalQuestion(
         "2) The number 1 AC bus channel normally supplies power to _____ and to the _____ bus which supplies power to the _____ bus.",
         [
           "TR2 / AC ESS SHED / DC ESS SHED",
@@ -47,7 +48,7 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "TR1 / AC ESS / DC ESS SHED"
         ],
         2),
-    Question(
+    _ElectricalQuestion(
         "3) The normal priority for supplying electrical power to the AC busses is:",
         [
           "External power, engine generators then APU",
@@ -56,7 +57,7 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "Engine generators, external power then APU"
         ],
         3),
-    Question(
+    _ElectricalQuestion(
         "4) The BATTERY BUS is normally powered by:",
         [
           "DC BUS 2",
@@ -65,9 +66,11 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "DC bus 2 through a DC tie control relay."
         ],
         2),
-    Question("5) The A-320 has _____ batteries in its main electrical system.",
-        ["1", "2", "3", "3 (4 when ETOPS capable)"], 1),
-    Question(
+    _ElectricalQuestion(
+        "5) The A-320 has _____ batteries in its main electrical system.",
+        ["1", "2", "3", "3 (4 when ETOPS capable)"],
+        1),
+    _ElectricalQuestion(
         "6) When no other power is available in flight, the static inverter converts _____ power to AC power for the _____ bus; and _____ powers the _____ bus.",
         [
           "BAT1 DC / AC ESS bus / BAT2 / DC ESS",
@@ -76,7 +79,7 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "BAT1 DC / AC ESS bus / DC ESS"
         ],
         0),
-    Question(
+    _ElectricalQuestion(
         "7) An AC ESS FEED switch located on the overhead panel shifts the power source for the AC ESS bus from:",
         [
           "AC bus1 to AC bus 2",
@@ -84,15 +87,15 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "AC bus 2 to AC bus 1"
         ],
         0),
-    Question(
+    _ElectricalQuestion(
         "8) Which of the following AC busses can be powered by the emergency generator?",
         ["AC bus 1", "AC bus 2", "AC ESS bus / AC ESS SHED bus"],
         2),
-    Question(
+    _ElectricalQuestion(
         "9) The RAT is connected directly (mechanically) to the Emergency Generator",
         ["True", "False"],
         1),
-    Question(
+    _ElectricalQuestion(
         "10) The emergency generator supplies power as long as:",
         [
           "The landing gear is down.",
@@ -101,11 +104,11 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "The landing gear is up."
         ],
         3),
-    Question(
+    _ElectricalQuestion(
         "11) After landing, in the emergency electrical configuration: the batteries automatically connect to the DC BAT bus when speed decreases below _____ knots.",
         ["50", "70", "90", "100"],
         0),
-    Question(
+    _ElectricalQuestion(
         "12) The BAT FAULT light will illuminate when:",
         [
           "Battery voltage is low",
@@ -113,11 +116,11 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "Charging current decreases at an abnormal rate."
         ],
         1),
-    Question(
+    _ElectricalQuestion(
         "13) Do not depress the IDG DISCONNECT switch for more than _____ to prevent damage to the disconnect mechanism.",
         ["3 seconds", "7 seconds", "10 seconds", "15 seconds"],
         0),
-    Question(
+    _ElectricalQuestion(
         "14) The IDG Fault light indicates:",
         [
           "An IDG oil overheat",
@@ -126,7 +129,7 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "IDG has been disconnected"
         ],
         2),
-    Question(
+    _ElectricalQuestion(
         "15) If normal electrical power is lost; essential cockpit lighting is maintained for the:",
         [
           "Captain's instrument panel.",
@@ -135,7 +138,7 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "All of the above."
         ],
         3),
-    Question(
+    _ElectricalQuestion(
         "16) You enter a dark cockpit, what action is necessary before checking the battery voltages?",
         [
           "You have to check that the external power is on.",
@@ -144,7 +147,7 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "You have to verify that both batteries are off."
         ],
         3),
-    Question(
+    _ElectricalQuestion(
         "17) Having starting the APU, how can you get the APU generator to power the electrical system?",
         [
           "The APU generator must be switch on.",
@@ -153,7 +156,7 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "You are unable to as the APU power output is outside normal parameters."
         ],
         1),
-    Question(
+    _ElectricalQuestion(
         "18) Are there any limitations associated with disconnecting an IDG?",
         [
           "Never disconnect an IDG in flight, or push the IDG disconnect push button for more then 30 seconds.",
@@ -162,7 +165,7 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "Never disconnect an IDG unless the engine is running, nor push the IDG disconnect push button for more than 3 seconds."
         ],
         3),
-    Question(
+    _ElectricalQuestion(
         "19) Which voltage requires recharging or replacing the batteries?",
         [
           "20 volts or less.",
@@ -171,7 +174,7 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "26 volts or less."
         ],
         2),
-    Question(
+    _ElectricalQuestion(
         "20) The APU is supplying the electrical system. What is the order of priority for the different generators?",
         [
           "Engines, external power, APU.",
@@ -180,7 +183,7 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "APU, external power, engines."
         ],
         0),
-    Question(
+    _ElectricalQuestion(
         "21) What is the significance of the green collared circuit breakers?",
         [
           "Green collared circuit breakers are pulled when flying on battery power only.",
@@ -189,7 +192,7 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "Green collared circuit breakers are AC powered."
         ],
         1),
-    Question(
+    _ElectricalQuestion(
         "22) With the EMER EXIT LT selector in the ARM position, which situation will activate the emergency lights and exit signs?",
         [
           "AC SHED bus unpowered",
@@ -198,7 +201,7 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "DC bus #2 unpowered"
         ],
         1),
-    Question(
+    _ElectricalQuestion(
         "23) If batteries are the only source of power in flight, how long will battery power be available?",
         [
           "Between 22 and 30 minutes depending on equipment in use.",
@@ -207,7 +210,7 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "45 minutes dependent on equipment in use."
         ],
         0),
-    Question(
+    _ElectricalQuestion(
         "24) What is the minimum voltage when conducting a BATTERY CHECK?",
         [
           "28 volts.",
@@ -216,7 +219,7 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "Greater than 25.5 volts."
         ],
         3),
-    Question(
+    _ElectricalQuestion(
         "25) A battery fault light will illuminate when:",
         [
           "The batteries have auto disconnected due to low voltage.",
@@ -224,11 +227,11 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "Battery charging current increases at an abnormal rate."
         ],
         2),
-    Question(
+    _ElectricalQuestion(
         "26) Which flight control computer will be inoperative with gear extension while in the Emergency Electrical Configuration?",
         ["FAC 1 and ELAC 1.", "SEC 1", "SEC 1 and ELAC 1", "FAC 1"],
         3),
-    Question(
+    _ElectricalQuestion(
         "27) If the battery voltages are below the minimum, how do you charge them?",
         [
           "You have to call a mechanic because the batteries can only be charged by maintenance.",
@@ -237,7 +240,7 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "I have to start the APU as the batteries can only be charged by the APU generator."
         ],
         1),
-    Question(
+    _ElectricalQuestion(
         "28) What is the function of APU GEN push button located on the overhead electrical panel?",
         [
           "Push this button to automatically start the APU.",
@@ -245,7 +248,7 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "Both are correct."
         ],
         1),
-    Question(
+    _ElectricalQuestion(
         "29) Is it possible to parallel generators?",
         [
           "Of course yes.",
@@ -254,11 +257,11 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "Only one engine generator may be paralleled with the APU."
         ],
         2),
-    Question(
+    _ElectricalQuestion(
         "30) While operating on Emergency Electrical Power with the landing gear lowered which of the following control laws is in effect?",
         ["Backup.", "Direct.", "Alternate.", "Backup or alternate"],
         2),
-    Question(
+    _ElectricalQuestion(
         "31) What cockpit lighting is available during an emergency electrical situation?",
         [
           "Emergency path lighting only.",
@@ -267,7 +270,7 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "Right side dome light, main panel flood lights, and the standby compass light."
         ],
         1),
-    Question(
+    _ElectricalQuestion(
         "32) What is the function of the GEN 1 LINE push button?",
         [
           "When selected OFF the avionics compartment isolation valves close.",
@@ -275,7 +278,7 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "When selected OFF generator # 1 is removed from all busses but continues to power one fuel pump in each wing."
         ],
         2),
-    Question(
+    _ElectricalQuestion(
         "33) During a routine flight, which of the following would result after the loss of Gen #2 and the subsequent start of the APU?",
         [
           "The APU would now power both sides of the electrical system.",
@@ -283,7 +286,7 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "Eng gen #1 continues to power AC bus #1 and downstream systems. The APU powers AC bus #2 and downstream systems."
         ],
         2),
-    Question(
+    _ElectricalQuestion(
         "34) When does the RAT automatically deploy?",
         [
           "With the loss of two hydraulic systems.",
@@ -291,7 +294,7 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "Both are correct."
         ],
         1),
-    Question(
+    _ElectricalQuestion(
         "35) During the five seconds it takes for the RAT to extend:",
         [
           "the BATTERIES power both BATT HOT busses, ESS DC SHED, and ESS AC SHED through the STATIC INVERTER.",
@@ -300,11 +303,11 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "The BATTERIES power both BATT HOT busses."
         ],
         1),
-    Question(
+    _ElectricalQuestion(
         "36) The purpose of the AUTO BUS TIE is to allow either engine-driven IDG to automatically power both main AC buses in the event of a generator loss until either ground power or the APU generator is activated.",
         ["True.", "False."],
         0),
-    Question(
+    _ElectricalQuestion(
         "37) When will the RAT & EMER GEN red FAULT light illuminate?",
         [
           "When the EMER GEN is not supplying electrical power, AC busses #1 & #2 are unpowered and the nose gear is up.",
@@ -312,7 +315,7 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "Both are correct."
         ],
         0),
-    Question(
+    _ElectricalQuestion(
         "38) What is the significance of the circuit breakers on the overhead panel?",
         [
           "They are not monitored by ECAM.",
@@ -321,7 +324,7 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "They are mainly AC powered."
         ],
         2),
-    Question(
+    _ElectricalQuestion(
         "39) If both engine generators are powering the system, and one subsequently fails, are any busses unpowered?",
         [
           "Only the AC ESS shed bus.",
@@ -329,7 +332,7 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "Yes, those associated with the failed generator."
         ],
         1),
-    Question(
+    _ElectricalQuestion(
         "40) How many times can you reset a circuit breaker?",
         [
           "Once.",
@@ -338,7 +341,7 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "Twice, if authorized by the procedures."
         ],
         1),
-    Question(
+    _ElectricalQuestion(
         "41) On the cockpit overhead panel, there is a three position EMERGENCY EXIT Light switch. What lights are associated with this switch?",
         [
           "Exit signs, emergency lights, and escape path lighting.",
@@ -346,7 +349,7 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "Exit signs, emergency lights, dome lights, main panel flood lights, and the standby compass light."
         ],
         0),
-    Question(
+    _ElectricalQuestion(
         "42) Which flight control computers are operational in the Emergency Electrical Power configuration (gear down and batteries powering the system)?",
         [
           "All are operational.",
@@ -355,7 +358,7 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "ELAC 1 and SEC 1."
         ],
         3),
-    Question(
+    _ElectricalQuestion(
         "43) Which radios are inoperative with gear extension while in the emergency electrical configuration?",
         [
           "DME 1 and transponder 1.",
@@ -364,7 +367,7 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "ILS 2, DME, and ADF."
         ],
         0),
-    Question(
+    _ElectricalQuestion(
         "44) While operating on Emergency Electrical Power with the landing gear lowered which of the following statements is correct?",
         [
           "If the APU is not operating it should be started at this time.",
@@ -373,7 +376,7 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "At 70 knots ESS AC is disconnected from the batteries."
         ],
         2),
-    Question(
+    _ElectricalQuestion(
         "45) If during a normal flight the BUS TIE push button is depressed to \"OFF\", what effect would this have on power to the busses?",
         [
           "None.",
@@ -382,11 +385,11 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "This is not possible as the bus tie contactors are locked out during flight."
         ],
         0),
-    Question(
+    _ElectricalQuestion(
         "46) While operating on Emergency Electrical Power (EMER GEN powering the system, FAC #1 reset) which of the following control laws are in effect?",
         ["Manual", "Alternate.", "Backup", "Manual and backup"],
         1),
-    Question(
+    _ElectricalQuestion(
         "47) Can you reconnect an IDG in flight?",
         [
           "Yes, but only after contacting maintenance control.",
@@ -394,7 +397,7 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "No, it is not possible."
         ],
         2),
-    Question(
+    _ElectricalQuestion(
         "48) Which communication and navigation radios are operational in the Emergency Electrical Configuration with the EMER GEN powering the system?",
         [
           "ACP 1 and 2, VHF 1, HF, RMP 1, VOR 1, and ILS 1.",
@@ -403,7 +406,7 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "All radios are lost."
         ],
         0),
-    Question(
+    _ElectricalQuestion(
         "49) Which condition will automatically illuminate the escape lights?",
         [
           "AC ESS SHED bus not powered.",
@@ -412,7 +415,7 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "DC ESS SHED bus not powered."
         ],
         2),
-    Question(
+    _ElectricalQuestion(
         "50) What is the meaning of the green AVAIL light?",
         [
           "External power is plugged in and parameters are normal. You must push the external power to connect it.",
@@ -421,7 +424,7 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "External power is supplying the aircraft systems"
         ],
         0),
-    Question(
+    _ElectricalQuestion(
         "51) What does the blue EXT PWR ON light mean?",
         [
           "External power is plugged in and parameters are normal",
@@ -429,7 +432,7 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "There is a fault with the external power."
         ],
         1),
-    Question(
+    _ElectricalQuestion(
         "52) If EXTERNAL power is available and within limits:",
         [
           "It will automatically close the bus tie contactors's when connected by the ground crew.",
@@ -437,7 +440,7 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "The BUS TIE push button illuminates."
         ],
         1),
-    Question(
+    _ElectricalQuestion(
         "53) Is it possible to determine the source of power for aircraft busses",
         [
           "It is indicated on the electrical schematic overhead.",
@@ -446,7 +449,7 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "Only when operating in the Emergency Electrical Configuration."
         ],
         2),
-    Question(
+    _ElectricalQuestion(
         "54) Both batteries are charged by the external power unit. Approximately how long does the charging process take?",
         [
           "10 minutes.",
@@ -455,7 +458,7 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "Between 30 and 45 minutes."
         ],
         1),
-    Question(
+    _ElectricalQuestion(
         "55) While operating on Emergency Electrical Power (EMER GEN powering the system) what should the crew accomplish prior to lowering the landing gear?",
         [
           "Check to see that the FMGC has auto tuned the appropriate NAV facility for the approach to be accomplished.",
@@ -463,11 +466,11 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "Both are correct."
         ],
         1),
-    Question(
+    _ElectricalQuestion(
         "56) The GALLEY FAULT light illuminates when any generator is exceeding 80% of its rated output.",
         ["True.", "False."],
         1),
-    Question(
+    _ElectricalQuestion(
         "57) If the source of power for the ESS AC bus is lost, does another source of power automatically power the bus?",
         [
           "Yes, transfer is automatic.",
@@ -475,7 +478,7 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "No, this must be done by the crew."
         ],
         2),
-    Question(
+    _ElectricalQuestion(
         "58) What would cause the GALLEY fault light to illuminate?",
         [
           "The flight attendants have all the coffee makers and ovens on at once.",
@@ -484,7 +487,7 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "The Aft Galley has shed."
         ],
         2),
-    Question(
+    _ElectricalQuestion(
         "59) While operating on Emergency Electrical Power (EMER GEN powering the system) how is it possible to properly complete the ECAM checklist with only an upper display?",
         [
           "Depress and hold the specific ECAM page push button on the ECAM control panel.",
@@ -492,7 +495,7 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "This is not possible. Use the cockpit operating manual."
         ],
         0),
-    Question(
+    _ElectricalQuestion(
         "60) After IDG disconnection why do you get a GALLEY SHED indication on the SD?",
         [
           "It is a reminder to push the GALLEY pushbutton to manually shed the main galley.",
@@ -500,7 +503,7 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "It is a reminder that the main galley has been shed automatically following the loss of one generator."
         ],
         2),
-    Question(
+    _ElectricalQuestion(
         "61) Which busses will be powered after the RAT is extended and the EMER GEN begins producing power?",
         [
           "BATT HOT busses, ESS DC, ESS DC SHED, ESS AC and ESS AC SHED.",
@@ -509,7 +512,7 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "ESS DC, ESS DC SHED, ESS AC and ESS AC SHED."
         ],
         0),
-    Question(
+    _ElectricalQuestion(
         "62) Engine #1 has just been started and the APU is inoperative. The EXT PWR push button blue ON light is illuminated. Which of the statements below is correct?",
         [
           "External power is supplying all electrical needs.",
@@ -517,7 +520,7 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "Gen #1 supplies AC bus #1 and (generally) the downstream systems; Ext power supplies AC bus #2."
         ],
         2),
-    Question(
+    _ElectricalQuestion(
         "63) In cruise, you have suddenly a Master Warning and caution comes on with ELEC EMER CONFIG and APP OFF. You notice a red FAULT light on the RAT & EMER GEN pushbutton. What do you think of this indication?",
         [
           "The EMER GEN is not yet supplying the system.",
@@ -526,7 +529,7 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "The RAT has failed, you have to try to reconnect both IDG's."
         ],
         0),
-    Question(
+    _ElectricalQuestion(
         "64) When are the Essential Shed buses powered by the battery?",
         [
           "Never. The purpose of the shed buses is to reduce the load on the batteries.",
@@ -534,11 +537,11 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "After every IDG connection"
         ],
         0),
-    Question(
+    _ElectricalQuestion(
         "65) The AC Essential bus is powered by the battery at speed above 50 kt.",
         ["True.", "False."],
         1),
-    Question(
+    _ElectricalQuestion(
         "66) In normal electrical configuration, how is DC ESS bus supplied:",
         [
           "From TR 1 via DC Bus 1 and DC Bat Bus",
@@ -547,7 +550,7 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "From Bat 2"
         ],
         0),
-    Question(
+    _ElectricalQuestion(
         "67) What happens in case of total loss of main generators?",
         [
           "The RAT is automatically extended and powers the yellow system which drives the emergency generator",
@@ -556,7 +559,7 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "The RAT is extended and mechanically connected to the emergency generator."
         ],
         1),
-    Question(
+    _ElectricalQuestion(
         "68) DC Bat Bus can be supplied by:",
         [
           "DC Bus 1 or batteries",
@@ -565,9 +568,11 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "DC Bus 1 only"
         ],
         1),
-    Question("69) Normal minimum battery voltage before APU start is:",
-        ["No minimum", "27.5 Volts", "25.5 Volts", "22.5 Volts"], 2),
-    Question(
+    _ElectricalQuestion(
+        "69) Normal minimum battery voltage before APU start is:",
+        ["No minimum", "27.5 Volts", "25.5 Volts", "22.5 Volts"],
+        2),
+    _ElectricalQuestion(
         "70) When disconnecting the IDG the button should be pressed:",
         [
           "For no more than 5 seconds",
@@ -576,7 +581,7 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "For no more than 3 seconds"
         ],
         3),
-    Question(
+    _ElectricalQuestion(
         "71) Where can the battery voltage be checked?",
         [
           "On the ECAM elec. Page only",
@@ -585,7 +590,7 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "On the elec. overhead panel and ECAM elec. Page"
         ],
         3),
-    Question(
+    _ElectricalQuestion(
         "72) In flight on batteries only, the AC Ess Shed bus and DC Ess Shed bus are lost.",
         [
           "Yes",
@@ -594,7 +599,7 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "Only D/C Ess Shed Bus is lost"
         ],
         0),
-    Question(
+    _ElectricalQuestion(
         "73) The static inverter works:",
         [
           "Always",
@@ -603,7 +608,7 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "Only when generator 2 fails"
         ],
         1),
-    Question(
+    _ElectricalQuestion(
         "74) If a TR fails:",
         [
           "The other TR automatically replaces the faulty one and the ESS TR supplies the DC Ess Bus",
@@ -612,11 +617,11 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
           "The Emergency generator supplies DC power on the faulty side."
         ],
         0),
-    Question(
+    _ElectricalQuestion(
         "75) In flight in case of loss of all main generators, emergency generator not running, the DC ESS Bus is supplied by:",
         ["Hot bus 2", "Ess TR", "Hot Bus and Ess TR", "Hot Bus 1"],
         0),
-    Question("76) If AC Bus 1 fails the AC Ess bus is supplied by:",
+    _ElectricalQuestion("76) If AC Bus 1 fails the AC Ess bus is supplied by:",
         ["Emer Gen.", "The RAT", "Static Inverter", "AC Bus 2"], 3)
   ];
 
@@ -624,7 +629,6 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
   String mode = "MENU"; // MENU, STUDY, EXAM, RESULTS, REVIEW_WRONG
   int currentIndex = 0;
 
-  // Maps to track selected answers based on the mode
   Map<int, int> examSelectedAnswers = {};
   Map<int, Set<int>> studySelectedAnswers = {};
   Set<int> markedForReview = {};
@@ -634,23 +638,54 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
   int timeLeft = 114 * 60;
   Timer? _timer;
 
-  List<Question> activeQuestions = [];
+  List<_ElectricalQuestion> activeQuestions = [];
   List<int> originalQuestionIndices = [];
+
+  late final AnimationController _entranceController;
+  late final AnimationController _pulseController;
+
+  // --- Unified Airbus Glass Cockpit Palette ---
+  static const Color _bgTop = Color(0xFF050A14);
+  static const Color _bgMid = Color(0xFF0A1426);
+  static const Color _bgBottom = Color(0xFF050912);
+  static const Color _accentCyan = Color(0xFF38BDF8);
+  static const Color _accentBlue = Color(0xFF2563EB);
+  static const Color _cardSurface = Color(0xFF0C172B);
+  static const Color _successEmerald = Color(0xFF10B981);
+  static const Color _dangerCrimson = Color(0xFFEF4444);
 
   @override
   void initState() {
     super.initState();
     activeQuestions = List.from(allQuestions);
     originalQuestionIndices = List.generate(allQuestions.length, (i) => i);
+
+    _entranceController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 700),
+    )..forward();
+
+    _pulseController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 2800),
+    )..repeat(reverse: true);
   }
 
   @override
   void dispose() {
     _timer?.cancel();
+    _entranceController.dispose();
+    _pulseController.dispose();
     super.dispose();
   }
 
+  void _replayEntrance() {
+    _entranceController.reset();
+    _entranceController.forward();
+  }
+
   void startStudyMode() {
+    _timer?.cancel();
     setState(() {
       mode = "STUDY";
       currentIndex = 0;
@@ -658,9 +693,11 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
       activeQuestions = List.from(allQuestions);
       originalQuestionIndices = List.generate(allQuestions.length, (i) => i);
     });
+    _replayEntrance();
   }
 
   void startExamMode() {
+    _timer?.cancel();
     setState(() {
       mode = "EXAM";
       currentIndex = 0;
@@ -670,7 +707,9 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
       activeQuestions = List.from(allQuestions);
       originalQuestionIndices = List.generate(allQuestions.length, (i) => i);
     });
+    _replayEntrance();
     _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (!mounted) return;
       setState(() {
         if (timeLeft > 0) {
           timeLeft--;
@@ -682,7 +721,7 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
   }
 
   void startReviewWrongMode() {
-    List<Question> wrongQuestions = [];
+    List<_ElectricalQuestion> wrongQuestions = [];
     List<int> wrongIndices = [];
     for (int i = 0; i < allQuestions.length; i++) {
       if (examSelectedAnswers[i] != allQuestions[i].correctIndex) {
@@ -700,6 +739,7 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
       currentIndex = 0;
       studySelectedAnswers.clear();
     });
+    _replayEntrance();
   }
 
   void finishExam() {
@@ -707,6 +747,136 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
     setState(() {
       mode = "RESULTS";
     });
+    _replayEntrance();
+  }
+
+  Future<void> _handleBackNavigation() async {
+    if (mode == "MENU") {
+      await Navigator.of(context).maybePop();
+      return;
+    }
+
+    if (mode == "EXAM" && examSelectedAnswers.isNotEmpty) {
+      final bool? shouldExit = await showDialog<bool>(
+        context: context,
+        builder: (ctx) {
+          return Dialog(
+            backgroundColor: const Color(0xFF0C172B),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(22),
+              side: BorderSide(
+                color: _accentCyan.withOpacity(0.3),
+                width: 1.2,
+              ),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(22.0),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    width: 48,
+                    height: 48,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: _dangerCrimson.withOpacity(0.14),
+                      border: Border.all(
+                        color: _dangerCrimson.withOpacity(0.4),
+                      ),
+                    ),
+                    child: const Icon(
+                      Icons.warning_amber_rounded,
+                      color: _dangerCrimson,
+                      size: 26,
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  const Text(
+                    'Exit Exam Mode?',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 19,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    'Your current exam timer and selected answers will be reset.',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: Colors.white.withOpacity(0.72),
+                      fontSize: 13.5,
+                      height: 1.4,
+                    ),
+                  ),
+                  const SizedBox(height: 22),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: GestureDetector(
+                          onTap: () => Navigator.of(ctx).pop(false),
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(vertical: 12),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(13),
+                              color: Colors.white.withOpacity(0.07),
+                              border: Border.all(
+                                color: Colors.white.withOpacity(0.14),
+                              ),
+                            ),
+                            child: const Center(
+                              child: Text(
+                                'Continue',
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w700,
+                                  fontSize: 14,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: GestureDetector(
+                          onTap: () => Navigator.of(ctx).pop(true),
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(vertical: 12),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(13),
+                              color: _dangerCrimson.withOpacity(0.85),
+                            ),
+                            child: const Center(
+                              child: Text(
+                                'Exit',
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w700,
+                                  fontSize: 14,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
+      );
+
+      if (shouldExit != true) return;
+    }
+
+    _timer?.cancel();
+    setState(() {
+      mode = "MENU";
+    });
+    _replayEntrance();
   }
 
   String get timerText {
@@ -715,112 +885,366 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
     return '${minutes.toString().padLeft(2, '0')}:${seconds.toString().padLeft(2, '0')}';
   }
 
-  // --- UI Builders ---
-
-  Widget buildMenu() {
+  // --- Shared Top Glass Banner (Present Across Every View) ---
+  Widget _buildTopBanner({
+    required String title,
+    required String subtitle,
+    Widget? trailing,
+  }) {
     return Container(
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          colors: [Color(0xFF0F2027), Color(0xFF203A43), Color(0xFF2C5364)],
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(16.0, 10.0, 16.0, 12.0),
+      decoration: BoxDecoration(
+        color: const Color(0xFF060C18).withOpacity(0.86),
+        border: Border(
+          bottom: BorderSide(
+            color: _accentCyan.withOpacity(0.15),
+            width: 1,
+          ),
         ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.35),
+            blurRadius: 14,
+            offset: const Offset(0, 4),
+          ),
+        ],
       ),
-      child: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(Icons.bolt,
-                size: 100,
-                color: Colors.blueAccent.withOpacity(0.9)), // Electrical Icon
-            const SizedBox(height: 20),
-            const Text(
-              "AIRBUS A320",
-              style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 34,
-                  fontWeight: FontWeight.bold,
-                  letterSpacing: 3),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 8),
-            Text(
-              "ELECTRICAL", // Updated Title
-              style: TextStyle(
-                  color: Colors.blueGrey[200],
-                  fontSize: 22,
-                  letterSpacing: 1.5,
-                  fontWeight: FontWeight.w600),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 60),
-
-            // Premium Study Button
-            GestureDetector(
-              onTap: startStudyMode,
-              child: Container(
-                width: 260,
-                height: 65,
-                decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                      colors: [Color(0xFF4A00E0), Color(0xFF8E2DE2)]),
-                  borderRadius: BorderRadius.circular(35),
-                  boxShadow: [
-                    BoxShadow(
-                        color: const Color(0xFF8E2DE2).withOpacity(0.4),
-                        blurRadius: 15,
-                        offset: const Offset(0, 5))
-                  ],
-                ),
-                child: const Center(
-                  child: Text(
-                    "Study Mode",
-                    style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                        letterSpacing: 1),
+      child: Row(
+        children: [
+          _CockpitBackButton(onTap: _handleBackNavigation),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 19,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: -0.2,
+                    height: 1.15,
                   ),
                 ),
-              ),
-            ),
-            const SizedBox(height: 25),
-
-            // Premium Exam Button
-            GestureDetector(
-              onTap: startExamMode,
-              child: Container(
-                width: 260,
-                height: 65,
-                decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                      colors: [Color(0xFFF2994A), Color(0xFFF2C94C)]),
-                  borderRadius: BorderRadius.circular(35),
-                  boxShadow: [
-                    BoxShadow(
-                        color: const Color(0xFFF2994A).withOpacity(0.4),
-                        blurRadius: 15,
-                        offset: const Offset(0, 5))
-                  ],
-                ),
-                child: const Center(
-                  child: Text(
-                    "Exam Mode",
-                    style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                        letterSpacing: 1),
+                const SizedBox(height: 3),
+                Text(
+                  subtitle,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: _accentCyan.withOpacity(0.88),
+                    fontSize: 10.5,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 1.15,
                   ),
                 ),
-              ),
+              ],
             ),
+          ),
+          if (trailing != null) ...[
+            const SizedBox(width: 10),
+            trailing,
           ],
-        ),
+        ],
       ),
     );
   }
 
+  // --- 1. MENU VIEW (Study Mode vs Exam Mode) ---
+  Widget buildMenu() {
+    final Animation<double> headerFade = CurvedAnimation(
+      parent: _entranceController,
+      curve: const Interval(0.0, 0.55, curve: Curves.easeOutCubic),
+    );
+    final Animation<double> cardsFade = CurvedAnimation(
+      parent: _entranceController,
+      curve: const Interval(0.18, 0.9, curve: Curves.easeOutCubic),
+    );
+
+    return Column(
+      children: [
+        _buildTopBanner(
+          title: 'Electrical',
+          subtitle: 'AIRBUS A320 • ATA 24',
+          trailing: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            decoration: BoxDecoration(
+              color: _accentCyan.withOpacity(0.10),
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(
+                color: _accentCyan.withOpacity(0.28),
+                width: 1,
+              ),
+            ),
+            child: Text(
+              '${allQuestions.length} Qs',
+              style: const TextStyle(
+                color: _accentCyan,
+                fontSize: 12,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 0.5,
+              ),
+            ),
+          ),
+        ),
+        Expanded(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(20, 22, 20, 28),
+            physics: const BouncingScrollPhysics(),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                // Hero System Overview Card
+                FadeTransition(
+                  opacity: headerFade,
+                  child: AnimatedBuilder(
+                    animation: _pulseController,
+                    builder: (context, child) {
+                      final double glow =
+                          0.14 + (_pulseController.value * 0.12);
+                      return Container(
+                        padding: const EdgeInsets.all(22),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(24),
+                          gradient: const LinearGradient(
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                            colors: [
+                              Color(0xFF0F2344),
+                              Color(0xFF0A1730),
+                              Color(0xFF071022),
+                            ],
+                          ),
+                          border: Border.all(
+                            color: _accentCyan.withOpacity(0.32),
+                            width: 1.2,
+                          ),
+                          boxShadow: [
+                            BoxShadow(
+                              color: _accentBlue.withOpacity(glow),
+                              blurRadius: 22,
+                              offset: const Offset(0, 8),
+                            ),
+                            BoxShadow(
+                              color: Colors.black.withOpacity(0.45),
+                              blurRadius: 16,
+                              offset: const Offset(0, 6),
+                            ),
+                          ],
+                        ),
+                        child: child,
+                      );
+                    },
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Container(
+                              width: 54,
+                              height: 54,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(16),
+                                gradient: const LinearGradient(
+                                  begin: Alignment.topLeft,
+                                  end: Alignment.bottomRight,
+                                  colors: [_accentCyan, _accentBlue],
+                                ),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: _accentCyan.withOpacity(0.35),
+                                    blurRadius: 12,
+                                    offset: const Offset(0, 4),
+                                  ),
+                                ],
+                              ),
+                              child: const Icon(
+                                Icons.electrical_services_rounded,
+                                color: Colors.white,
+                                size: 28,
+                              ),
+                            ),
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 11,
+                                vertical: 6,
+                              ),
+                              decoration: BoxDecoration(
+                                color: Colors.white.withOpacity(0.06),
+                                borderRadius: BorderRadius.circular(20),
+                                border: Border.all(
+                                  color: Colors.white.withOpacity(0.12),
+                                ),
+                              ),
+                              child: const Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    Icons.flight_takeoff_rounded,
+                                    color: _accentCyan,
+                                    size: 14,
+                                  ),
+                                  SizedBox(width: 6),
+                                  Text(
+                                    'AIRBUS A320',
+                                    style: TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w700,
+                                      letterSpacing: 1.1,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 18),
+                        const Text(
+                          'Electrical',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 25,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: -0.3,
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          'IDGs, engine & APU generators, AC/DC busses, TRs, static inverter, batteries & RAT emergency power.',
+                          style: TextStyle(
+                            color: Colors.white.withOpacity(0.72),
+                            fontSize: 14,
+                            height: 1.45,
+                          ),
+                        ),
+                        const SizedBox(height: 18),
+                        Row(
+                          children: [
+                            _buildMiniMetricPill(
+                              Icons.quiz_outlined,
+                              '${allQuestions.length} Questions',
+                            ),
+                            const SizedBox(width: 10),
+                            _buildMiniMetricPill(
+                              Icons.timer_outlined,
+                              '114 Min Exam',
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+
+                const SizedBox(height: 26),
+
+                Padding(
+                  padding: const EdgeInsets.only(left: 4.0, bottom: 12.0),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 4,
+                        height: 14,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(2),
+                          gradient: const LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [_accentCyan, _accentBlue],
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Text(
+                        'SELECT TRAINING MODE',
+                        style: TextStyle(
+                          color: Colors.white.withOpacity(0.65),
+                          fontSize: 11.5,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: 1.4,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+
+                FadeTransition(
+                  opacity: cardsFade,
+                  child: Column(
+                    children: [
+                      // Study Mode Card
+                      _CockpitModeCard(
+                        title: 'Study Mode',
+                        badge: 'INTERACTIVE PRACTICE',
+                        description:
+                            'Instant answer verification with unlimited attempts per question to master every system detail.',
+                        icon: Icons.menu_book_rounded,
+                        accentColor: _accentCyan,
+                        secondaryColor: const Color(0xFF0284C7),
+                        onTap: startStudyMode,
+                      ),
+
+                      const SizedBox(height: 14),
+
+                      // Exam Mode Card
+                      _CockpitModeCard(
+                        title: 'Exam Mode',
+                        badge: 'TIMED ASSESSMENT • 114 MIN',
+                        description:
+                            'Simulate real checkride conditions with countdown timer, question flagging & full score analytics.',
+                        icon: Icons.assignment_turned_in_rounded,
+                        accentColor: const Color(0xFF60A5FA),
+                        secondaryColor: _accentBlue,
+                        onTap: startExamMode,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildMiniMetricPill(IconData icon, String label) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
+      decoration: BoxDecoration(
+        color: _accentCyan.withOpacity(0.09),
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(
+          color: _accentCyan.withOpacity(0.22),
+          width: 1,
+        ),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, color: _accentCyan, size: 15),
+          const SizedBox(width: 6),
+          Text(
+            label,
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // --- 2. RESULTS VIEW ---
   Widget buildResults() {
     int correct = 0;
     int wrong = 0;
@@ -837,123 +1261,333 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
     }
 
     double percentage = (correct / allQuestions.length) * 100;
+    bool isPassed = percentage >= 75;
+    Color scoreColor = isPassed
+        ? _successEmerald
+        : (percentage >= 50 ? _accentCyan : _dangerCrimson);
 
-    return Container(
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          colors: [Color(0xFF141E30), Color(0xFF243B55)],
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-        ),
-      ),
-      child: Center(
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Text(
-                "Exam Finished!",
-                style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 30,
-                    fontWeight: FontWeight.bold,
-                    letterSpacing: 1),
+    return Column(
+      children: [
+        _buildTopBanner(
+          title: 'Exam Results',
+          subtitle: 'AIRBUS A320 • ELECTRICAL',
+          trailing: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            decoration: BoxDecoration(
+              color: scoreColor.withOpacity(0.14),
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(color: scoreColor.withOpacity(0.45)),
+            ),
+            child: Text(
+              isPassed ? 'PASS' : 'REVIEW',
+              style: TextStyle(
+                color: scoreColor,
+                fontSize: 11.5,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 0.8,
               ),
-              const SizedBox(height: 40),
-              Stack(
-                alignment: Alignment.center,
-                children: [
-                  SizedBox(
-                    width: 160,
-                    height: 160,
-                    child: CircularProgressIndicator(
-                      value: correct / allQuestions.length,
-                      strokeWidth: 16,
-                      backgroundColor: Colors.white.withOpacity(0.1),
-                      color: percentage >= 75
-                          ? Colors.greenAccent
-                          : (percentage >= 50
-                              ? Colors.orangeAccent
-                              : Colors.redAccent),
-                    ),
-                  ),
-                  Text(
-                    "${percentage.toStringAsFixed(1)}%",
-                    style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 32,
-                        fontWeight: FontWeight.bold),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 40),
-              _buildStatRow("Correct Answers", correct, Colors.greenAccent),
-              _buildStatRow("Wrong Answers", wrong, Colors.redAccent),
-              _buildStatRow("Skipped", skipped, Colors.grey),
-              const SizedBox(height: 40),
-              if (wrong > 0 || skipped > 0)
-                ElevatedButton.icon(
-                  onPressed: startReviewWrongMode,
-                  icon: const Icon(Icons.replay, color: Colors.white),
-                  label: const Text("Review Wrong/Skipped",
-                      style: TextStyle(color: Colors.white, fontSize: 16)),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.orange[700],
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 25, vertical: 15),
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(30)),
-                  ),
-                ),
-              const SizedBox(height: 20),
-              TextButton(
-                onPressed: () => setState(() => mode = "MENU"),
-                child: const Text("Back to Main Menu",
-                    style: TextStyle(color: Colors.blueAccent, fontSize: 18)),
-              ),
-            ],
+            ),
           ),
         ),
-      ),
+        Expanded(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(20, 22, 20, 30),
+            physics: const BouncingScrollPhysics(),
+            child: Column(
+              children: [
+                // Score Gauge Card
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 28,
+                    horizontal: 20,
+                  ),
+                  decoration: BoxDecoration(
+                    color: _cardSurface.withOpacity(0.92),
+                    borderRadius: BorderRadius.circular(24),
+                    border: Border.all(
+                      color: scoreColor.withOpacity(0.35),
+                      width: 1.3,
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: scoreColor.withOpacity(0.14),
+                        blurRadius: 24,
+                        offset: const Offset(0, 8),
+                      ),
+                    ],
+                  ),
+                  child: Column(
+                    children: [
+                      Text(
+                        isPassed ? 'Assessment Passed' : 'Assessment Completed',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 22,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        isPassed
+                            ? 'Great command of A320 Electrical systems'
+                            : '75% or higher is recommended for checkride readiness',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          color: Colors.white.withOpacity(0.68),
+                          fontSize: 13,
+                        ),
+                      ),
+                      const SizedBox(height: 26),
+                      Stack(
+                        alignment: Alignment.center,
+                        children: [
+                          SizedBox(
+                            width: 158,
+                            height: 158,
+                            child: CircularProgressIndicator(
+                              value: correct / allQuestions.length,
+                              strokeWidth: 14,
+                              strokeCap: StrokeCap.round,
+                              backgroundColor: Colors.white.withOpacity(0.08),
+                              color: scoreColor,
+                            ),
+                          ),
+                          Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                '${percentage.toStringAsFixed(1)}%',
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 31,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                              const SizedBox(height: 2),
+                              Text(
+                                '$correct / ${allQuestions.length}',
+                                style: TextStyle(
+                                  color: scoreColor,
+                                  fontSize: 13.5,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+
+                const SizedBox(height: 16),
+
+                // Stats Breakdown Row
+                Row(
+                  children: [
+                    Expanded(
+                      child: _buildStatCard(
+                        'Correct',
+                        correct,
+                        _successEmerald,
+                        Icons.check_circle_outline_rounded,
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: _buildStatCard(
+                        'Wrong',
+                        wrong,
+                        _dangerCrimson,
+                        Icons.cancel_outlined,
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: _buildStatCard(
+                        'Skipped',
+                        skipped,
+                        Colors.white70,
+                        Icons.remove_circle_outline_rounded,
+                      ),
+                    ),
+                  ],
+                ),
+
+                const SizedBox(height: 24),
+
+                if (wrong > 0 || skipped > 0) ...[
+                  GestureDetector(
+                    onTap: startReviewWrongMode,
+                    child: Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(16),
+                        gradient: const LinearGradient(
+                          colors: [_accentCyan, _accentBlue],
+                        ),
+                        boxShadow: [
+                          BoxShadow(
+                            color: _accentBlue.withOpacity(0.35),
+                            blurRadius: 14,
+                            offset: const Offset(0, 6),
+                          ),
+                        ],
+                      ),
+                      child: const Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(Icons.replay_rounded,
+                              color: Colors.white, size: 20),
+                          SizedBox(width: 8),
+                          Text(
+                            'Review Wrong & Skipped',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 15.5,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                ],
+
+                GestureDetector(
+                  onTap: () {
+                    setState(() => mode = "MENU");
+                    _replayEntrance();
+                  },
+                  child: Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.symmetric(vertical: 15),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(16),
+                      color: Colors.white.withOpacity(0.06),
+                      border: Border.all(
+                        color: Colors.white.withOpacity(0.14),
+                        width: 1.1,
+                      ),
+                    ),
+                    child: const Center(
+                      child: Text(
+                        'Back to Electrical Menu',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 15,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
     );
   }
 
-  Widget _buildStatRow(String label, int value, Color color) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 40),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  Widget _buildStatCard(String label, int value, Color color, IconData icon) {
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 10),
+      decoration: BoxDecoration(
+        color: _cardSurface.withOpacity(0.88),
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(
+          color: color.withOpacity(0.25),
+          width: 1.1,
+        ),
+      ),
+      child: Column(
         children: [
-          Text(label,
-              style: const TextStyle(color: Colors.white70, fontSize: 18)),
-          Text(value.toString(),
-              style: TextStyle(
-                  color: color, fontSize: 22, fontWeight: FontWeight.bold)),
+          Icon(icon, color: color, size: 22),
+          const SizedBox(height: 8),
+          Text(
+            value.toString(),
+            style: TextStyle(
+              color: color,
+              fontSize: 22,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          const SizedBox(height: 3),
+          Text(
+            label,
+            style: TextStyle(
+              color: Colors.white.withOpacity(0.68),
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
         ],
       ),
     );
   }
 
+  // --- Overview Grid Bottom Sheet (Exam Mode) ---
   void showOverviewGrid() {
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF1E1E1E),
-      shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
+      backgroundColor: const Color(0xFF0A1426),
+      shape: RoundedRectangleBorder(
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+        side: BorderSide(color: _accentCyan.withOpacity(0.25), width: 1.2),
+      ),
       builder: (context) {
         return Container(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.fromLTRB(20, 14, 20, 24),
           child: Column(
             children: [
               Container(
-                  width: 50,
-                  height: 5,
-                  decoration: BoxDecoration(
-                      color: Colors.grey[600],
-                      borderRadius: BorderRadius.circular(10))),
-              const SizedBox(height: 20),
+                width: 44,
+                height: 4.5,
+                decoration: BoxDecoration(
+                  color: Colors.white.withOpacity(0.25),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+              ),
+              const SizedBox(height: 16),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const Text(
+                    'Question Navigator',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 18,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  Text(
+                    '${examSelectedAnswers.length}/${activeQuestions.length} Answered',
+                    style: const TextStyle(
+                      color: _accentCyan,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 14),
+              // Legend
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  _buildLegendDot(_successEmerald, 'Answered'),
+                  _buildLegendDot(_accentCyan, 'Flagged'),
+                  _buildLegendDot(const Color(0xFF152542), 'Unanswered'),
+                ],
+              ),
+              const SizedBox(height: 16),
               Expanded(
                 child: GridView.builder(
+                  physics: const BouncingScrollPhysics(),
                   gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 6,
                     crossAxisSpacing: 10,
@@ -965,10 +1599,11 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
                     bool isAnswered =
                         examSelectedAnswers.containsKey(originalIndex);
                     bool isMarked = markedForReview.contains(originalIndex);
+                    bool isCurrent = currentIndex == index;
 
-                    Color bgColor = const Color(0xFF2C3E50);
-                    if (isAnswered) bgColor = Colors.green[600]!;
-                    if (isMarked) bgColor = Colors.orange[600]!;
+                    Color bgColor = const Color(0xFF11203B);
+                    if (isAnswered) bgColor = _successEmerald.withOpacity(0.85);
+                    if (isMarked) bgColor = _accentCyan.withOpacity(0.85);
 
                     return GestureDetector(
                       onTap: () {
@@ -980,18 +1615,23 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
                       child: Container(
                         decoration: BoxDecoration(
                           color: bgColor,
-                          borderRadius: BorderRadius.circular(10),
+                          borderRadius: BorderRadius.circular(12),
                           border: Border.all(
-                              color: currentIndex == index
-                                  ? Colors.white
-                                  : Colors.transparent,
-                              width: 2),
+                            color: isCurrent
+                                ? Colors.white
+                                : Colors.white.withOpacity(0.1),
+                            width: isCurrent ? 2 : 1,
+                          ),
                         ),
                         child: Center(
-                          child: Text("${index + 1}",
-                              style: const TextStyle(
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.bold)),
+                          child: Text(
+                            '${index + 1}',
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w800,
+                              fontSize: 14,
+                            ),
+                          ),
                         ),
                       ),
                     );
@@ -1005,350 +1645,587 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
     );
   }
 
+  Widget _buildLegendDot(Color color, String text) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: 10,
+          height: 10,
+          decoration: BoxDecoration(
+            color: color,
+            borderRadius: BorderRadius.circular(3),
+          ),
+        ),
+        const SizedBox(width: 6),
+        Text(
+          text,
+          style: TextStyle(
+            color: Colors.white.withOpacity(0.75),
+            fontSize: 12,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      ],
+    );
+  }
+
+  // --- 3. QUESTION AREA VIEW (STUDY, EXAM, REVIEW_WRONG) ---
   Widget buildQuestionArea() {
-    Question currentQ = activeQuestions[currentIndex];
+    _ElectricalQuestion currentQ = activeQuestions[currentIndex];
     int realIndex = originalQuestionIndices[currentIndex];
     bool isStudy = mode == "STUDY" || mode == "REVIEW_WRONG";
     bool canGoNextInStudy = isStudy &&
         (studySelectedAnswers[realIndex]?.contains(currentQ.correctIndex) ??
             false);
+    double progressValue = (currentIndex + 1) / activeQuestions.length;
+
+    String bannerTitle = mode == "EXAM"
+        ? 'Exam Mode'
+        : (mode == "REVIEW_WRONG" ? 'Review Wrong' : 'Study Mode');
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // --- Premium Header Banner (Intersecting Colors) ---
-        Container(
-          height: 100,
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              colors: [
-                Color(0xFF5A7E9C), // Lighter side
-                Color(0xFF5A7E9C),
-                Color(0xFF3B5670), // Darker side intersecting
-                Color(0xFF3B5670),
-              ],
-              stops: [0.0, 0.45, 0.45, 1.0], // Sharp diagonal cut
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
-          ),
-          child: Stack(
+        // --- Top Glass Banner with Back Button ---
+        _buildTopBanner(
+          title: bannerTitle,
+          subtitle: 'AIRBUS A320 • ELECTRICAL',
+          trailing: Row(
+            mainAxisSize: MainAxisSize.min,
             children: [
-              Positioned(
-                top: 15,
-                left: 20,
-                child: Text(
-                  "AIRBUS A320",
-                  style: TextStyle(
-                      color: Colors.white.withOpacity(0.9),
-                      fontSize: 18,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 2),
-                ),
-              ),
-              Positioned(
-                top: 40,
-                left: 20,
-                child: Text(
-                  "ELECTRICAL", // Updated Title
-                  style: TextStyle(
-                      color: Colors.white.withOpacity(0.7),
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600),
-                ),
-              ),
-              Positioned(
-                bottom: 10,
-                left: 20,
-                child: Row(
-                  children: [
-                    const Icon(Icons.my_library_books,
-                        color: Colors.white70, size: 16),
-                    const SizedBox(width: 5),
-                    Text(
-                      "Question ${currentIndex + 1} of ${activeQuestions.length}",
-                      style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 14,
-                          fontWeight: FontWeight.bold),
-                    ),
-                  ],
-                ),
-              ),
-              if (mode == "EXAM")
-                Positioned(
-                  top: 20,
-                  right: 20,
-                  child: Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                    decoration: BoxDecoration(
+              if (mode == "EXAM") ...[
+                // Countdown Timer Pill
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                  decoration: BoxDecoration(
+                    color: timeLeft < 300
+                        ? _dangerCrimson.withOpacity(0.20)
+                        : _accentCyan.withOpacity(0.12),
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(
                       color: timeLeft < 300
-                          ? Colors.redAccent.withOpacity(0.8)
-                          : Colors.black.withOpacity(0.3),
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Text(
-                      timerText,
-                      style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold),
+                          ? _dangerCrimson.withOpacity(0.6)
+                          : _accentCyan.withOpacity(0.32),
                     ),
                   ),
-                ),
-              if (mode == "EXAM")
-                Positioned(
-                  bottom: 5,
-                  right: 15,
-                  child: IconButton(
-                    onPressed: () {
-                      setState(() {
-                        if (markedForReview.contains(realIndex)) {
-                          markedForReview.remove(realIndex);
-                        } else {
-                          markedForReview.add(realIndex);
-                        }
-                      });
-                    },
-                    icon: Icon(
-                      markedForReview.contains(realIndex)
-                          ? Icons.flag
-                          : Icons.outlined_flag,
-                      color: markedForReview.contains(realIndex)
-                          ? Colors.orangeAccent
-                          : Colors.white70,
-                      size: 28,
-                    ),
-                  ),
-                ),
-            ],
-          ),
-        ),
-
-        // --- Question Text & Options ---
-        Expanded(
-          child: Container(
-            color: const Color(0xFF121212),
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(20),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    currentQ.qText,
-                    style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 20,
-                        height: 1.5,
-                        fontWeight: FontWeight.w500),
-                  ),
-                  const SizedBox(height: 30),
-
-                  // Options List
-                  ...List.generate(currentQ.options.length, (optIndex) {
-                    bool isCorrectOpt = currentQ.correctIndex == optIndex;
-
-                    // Logic for Exam
-                    bool isSelectedInExam = mode == "EXAM" &&
-                        examSelectedAnswers[realIndex] == optIndex;
-
-                    // Logic for Study
-                    bool isClickedInStudy = isStudy &&
-                        (studySelectedAnswers[realIndex]?.contains(optIndex) ??
-                            false);
-
-                    Color tileColor = const Color(0xFF222222);
-                    Color borderColor = Colors.transparent;
-                    Color textColor = Colors.grey[300]!;
-                    IconData iconData = Icons.radio_button_unchecked;
-                    Color iconColor = Colors.grey[600]!;
-
-                    if (mode == "EXAM") {
-                      if (isSelectedInExam) {
-                        tileColor = Colors.blueAccent.withOpacity(0.15);
-                        borderColor = Colors.blueAccent;
-                        textColor = Colors.white;
-                        iconData = Icons.radio_button_checked;
-                        iconColor = Colors.blueAccent;
-                      }
-                    } else if (isStudy) {
-                      if (isClickedInStudy) {
-                        if (isCorrectOpt) {
-                          tileColor = Colors.green.withOpacity(0.2);
-                          borderColor = Colors.green;
-                          textColor = Colors.white;
-                          iconData = Icons.check_circle;
-                          iconColor = Colors.green;
-                        } else {
-                          tileColor = Colors.red.withOpacity(0.2);
-                          borderColor = Colors.red;
-                          iconData = Icons.cancel;
-                          iconColor = Colors.red;
-                        }
-                      } else {
-                        if (studySelectedAnswers[realIndex]
-                                ?.contains(currentQ.correctIndex) ??
-                            false) {
-                          textColor = Colors.grey[600]!;
-                        }
-                      }
-                    }
-
-                    return GestureDetector(
-                      onTap: () {
-                        setState(() {
-                          if (mode == "EXAM") {
-                            examSelectedAnswers[realIndex] = optIndex;
-                          } else if (isStudy) {
-                            studySelectedAnswers[realIndex] ??= {};
-                            if (!studySelectedAnswers[realIndex]!
-                                .contains(currentQ.correctIndex)) {
-                              studySelectedAnswers[realIndex]!.add(optIndex);
-                            }
-                          }
-                        });
-                      },
-                      child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 200),
-                        margin: const EdgeInsets.only(bottom: 16),
-                        padding: const EdgeInsets.all(18),
-                        decoration: BoxDecoration(
-                          color: tileColor,
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: borderColor, width: 2),
-                          boxShadow: [
-                            BoxShadow(
-                                color: Colors.black.withOpacity(0.2),
-                                blurRadius: 5,
-                                offset: const Offset(0, 3))
-                          ],
-                        ),
-                        child: Row(
-                          children: [
-                            Icon(iconData, color: iconColor, size: 24),
-                            const SizedBox(width: 15),
-                            Expanded(
-                              child: Text(
-                                currentQ.options[optIndex],
-                                style:
-                                    TextStyle(color: textColor, fontSize: 17),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    );
-                  }),
-                ],
-              ),
-            ),
-          ),
-        ),
-
-        // --- Premium Bottom Navigation (With Next/Previous Text) ---
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
-          decoration: BoxDecoration(
-            color: const Color(0xFF1A1A1A),
-            boxShadow: [
-              BoxShadow(
-                  color: Colors.black.withOpacity(0.5),
-                  blurRadius: 10,
-                  offset: const Offset(0, -5))
-            ],
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              // Previous Button Area
-              Opacity(
-                opacity: currentIndex > 0 ? 1.0 : 0.3,
-                child: GestureDetector(
-                  onTap: currentIndex > 0
-                      ? () => setState(() => currentIndex--)
-                      : null,
-                  child: Column(
+                  child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Container(
-                        padding: const EdgeInsets.all(10),
-                        decoration: BoxDecoration(
-                            color: Colors.grey[800], shape: BoxShape.circle),
-                        child: const Icon(Icons.arrow_back_ios_new,
-                            color: Colors.white, size: 20),
+                      Icon(
+                        Icons.timer_outlined,
+                        size: 14,
+                        color: timeLeft < 300 ? _dangerCrimson : _accentCyan,
                       ),
-                      const SizedBox(height: 5),
-                      const Text("Previous",
-                          style: TextStyle(
-                              color: Colors.white70,
-                              fontSize: 12,
-                              fontWeight: FontWeight.bold)),
+                      const SizedBox(width: 4),
+                      Text(
+                        timerText,
+                        style: TextStyle(
+                          color: timeLeft < 300 ? _dangerCrimson : Colors.white,
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
                     ],
                   ),
                 ),
-              ),
+                const SizedBox(width: 8),
+                // Flag Question Button
+                GestureDetector(
+                  onTap: () {
+                    setState(() {
+                      if (markedForReview.contains(realIndex)) {
+                        markedForReview.remove(realIndex);
+                      } else {
+                        markedForReview.add(realIndex);
+                      }
+                    });
+                  },
+                  child: Container(
+                    width: 36,
+                    height: 36,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(10),
+                      color: markedForReview.contains(realIndex)
+                          ? _accentCyan.withOpacity(0.2)
+                          : Colors.white.withOpacity(0.06),
+                      border: Border.all(
+                        color: markedForReview.contains(realIndex)
+                            ? _accentCyan
+                            : Colors.white.withOpacity(0.14),
+                      ),
+                    ),
+                    child: Icon(
+                      markedForReview.contains(realIndex)
+                          ? Icons.flag_rounded
+                          : Icons.outlined_flag_rounded,
+                      color: markedForReview.contains(realIndex)
+                          ? _accentCyan
+                          : Colors.white70,
+                      size: 19,
+                    ),
+                  ),
+                ),
+              ] else ...[
+                // Question Counter Pill in Study / Review Mode
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
+                  decoration: BoxDecoration(
+                    color: _accentCyan.withOpacity(0.11),
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(
+                      color: _accentCyan.withOpacity(0.28),
+                    ),
+                  ),
+                  child: Text(
+                    '${currentIndex + 1} / ${activeQuestions.length}',
+                    style: const TextStyle(
+                      color: _accentCyan,
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
 
-              // Middle Button (Overview or Submit)
-              if (mode == "EXAM")
-                ElevatedButton.icon(
-                  onPressed: showOverviewGrid,
-                  icon: const Icon(Icons.grid_view, color: Colors.white),
-                  label: const Text("Overview",
-                      style: TextStyle(color: Colors.white, fontSize: 16)),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF3B5670),
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 20, vertical: 12),
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(20)),
+        // --- Smooth Progress Bar ---
+        Container(
+          height: 3.5,
+          width: double.infinity,
+          color: Colors.white.withOpacity(0.06),
+          child: FractionallySizedBox(
+            alignment: Alignment.centerLeft,
+            widthFactor: progressValue.clamp(0.0, 1.0),
+            child: Container(
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [_accentCyan, _accentBlue],
+                ),
+              ),
+            ),
+          ),
+        ),
+
+        // --- Question & Options Scroll Area ---
+        Expanded(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(18, 18, 18, 24),
+            physics: const BouncingScrollPhysics(),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                // Question Card
+                Container(
+                  padding: const EdgeInsets.all(20),
+                  decoration: BoxDecoration(
+                    color: _cardSurface.withOpacity(0.92),
+                    borderRadius: BorderRadius.circular(22),
+                    border: Border.all(
+                      color: _accentCyan.withOpacity(0.22),
+                      width: 1.2,
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.35),
+                        blurRadius: 16,
+                        offset: const Offset(0, 6),
+                      ),
+                    ],
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 4,
+                            ),
+                            decoration: BoxDecoration(
+                              color: _accentCyan.withOpacity(0.12),
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Text(
+                              'QUESTION ${currentIndex + 1} OF ${activeQuestions.length}',
+                              style: const TextStyle(
+                                color: _accentCyan,
+                                fontSize: 11,
+                                fontWeight: FontWeight.w800,
+                                letterSpacing: 1.0,
+                              ),
+                            ),
+                          ),
+                          if (markedForReview.contains(realIndex) &&
+                              mode == "EXAM")
+                            const Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(Icons.flag_rounded,
+                                    color: _accentCyan, size: 14),
+                                SizedBox(width: 4),
+                                Text(
+                                  'FLAGGED',
+                                  style: TextStyle(
+                                    color: _accentCyan,
+                                    fontSize: 10.5,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ],
+                            ),
+                        ],
+                      ),
+                      const SizedBox(height: 14),
+                      Text(
+                        currentQ.qText,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 18.5,
+                          height: 1.5,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
 
-              // Next Button Area
-              if (currentIndex < activeQuestions.length - 1)
-                Opacity(
-                  opacity: (mode == "EXAM" || canGoNextInStudy) ? 1.0 : 0.3,
+                const SizedBox(height: 20),
+
+                // Options List (Exact Same Study & Exam Logic)
+                ...List.generate(currentQ.options.length, (optIndex) {
+                  bool isCorrectOpt = currentQ.correctIndex == optIndex;
+
+                  bool isSelectedInExam = mode == "EXAM" &&
+                      examSelectedAnswers[realIndex] == optIndex;
+
+                  bool isClickedInStudy = isStudy &&
+                      (studySelectedAnswers[realIndex]?.contains(optIndex) ??
+                          false);
+
+                  Color tileColor = _cardSurface.withOpacity(0.84);
+                  Color borderColor = Colors.white.withOpacity(0.09);
+                  Color textColor = Colors.white.withOpacity(0.92);
+                  Color badgeBg = Colors.white.withOpacity(0.07);
+                  Color badgeText = _accentCyan;
+                  IconData? trailingIcon;
+                  Color trailingColor = Colors.transparent;
+
+                  final String letter =
+                      String.fromCharCode(65 + optIndex); // A, B, C, D
+
+                  if (mode == "EXAM") {
+                    if (isSelectedInExam) {
+                      tileColor = _accentBlue.withOpacity(0.22);
+                      borderColor = _accentCyan;
+                      textColor = Colors.white;
+                      badgeBg = _accentCyan;
+                      badgeText = const Color(0xFF040914);
+                      trailingIcon = Icons.check_circle_rounded;
+                      trailingColor = _accentCyan;
+                    }
+                  } else if (isStudy) {
+                    if (isClickedInStudy) {
+                      if (isCorrectOpt) {
+                        tileColor = _successEmerald.withOpacity(0.18);
+                        borderColor = _successEmerald;
+                        textColor = Colors.white;
+                        badgeBg = _successEmerald;
+                        badgeText = Colors.white;
+                        trailingIcon = Icons.check_circle_rounded;
+                        trailingColor = _successEmerald;
+                      } else {
+                        tileColor = _dangerCrimson.withOpacity(0.18);
+                        borderColor = _dangerCrimson;
+                        textColor = Colors.white;
+                        badgeBg = _dangerCrimson;
+                        badgeText = Colors.white;
+                        trailingIcon = Icons.cancel_rounded;
+                        trailingColor = _dangerCrimson;
+                      }
+                    } else {
+                      if (studySelectedAnswers[realIndex]
+                              ?.contains(currentQ.correctIndex) ??
+                          false) {
+                        textColor = Colors.white.withOpacity(0.42);
+                        badgeText = Colors.white.withOpacity(0.38);
+                      }
+                    }
+                  }
+
+                  return GestureDetector(
+                    onTap: () {
+                      setState(() {
+                        if (mode == "EXAM") {
+                          examSelectedAnswers[realIndex] = optIndex;
+                        } else if (isStudy) {
+                          studySelectedAnswers[realIndex] ??= {};
+                          if (!studySelectedAnswers[realIndex]!
+                              .contains(currentQ.correctIndex)) {
+                            studySelectedAnswers[realIndex]!.add(optIndex);
+                          }
+                        }
+                      });
+                    },
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 200),
+                      curve: Curves.easeOut,
+                      margin: const EdgeInsets.only(bottom: 13),
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        color: tileColor,
+                        borderRadius: BorderRadius.circular(17),
+                        border: Border.all(color: borderColor, width: 1.5),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withOpacity(0.25),
+                            blurRadius: 8,
+                            offset: const Offset(0, 3),
+                          ),
+                        ],
+                      ),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          Container(
+                            width: 32,
+                            height: 32,
+                            decoration: BoxDecoration(
+                              color: badgeBg,
+                              borderRadius: BorderRadius.circular(9),
+                            ),
+                            child: Center(
+                              child: Text(
+                                letter,
+                                style: TextStyle(
+                                  color: badgeText,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 14),
+                          Expanded(
+                            child: Text(
+                              currentQ.options[optIndex],
+                              style: TextStyle(
+                                color: textColor,
+                                fontSize: 15.5,
+                                height: 1.4,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          ),
+                          if (trailingIcon != null) ...[
+                            const SizedBox(width: 10),
+                            Icon(trailingIcon, color: trailingColor, size: 22),
+                          ],
+                        ],
+                      ),
+                    ),
+                  );
+                }),
+              ],
+            ),
+          ),
+        ),
+
+        // --- Bottom Navigation Bar ---
+        Container(
+          padding: const EdgeInsets.fromLTRB(18, 12, 18, 14),
+          decoration: BoxDecoration(
+            color: const Color(0xFF060C18).withOpacity(0.95),
+            border: Border(
+              top: BorderSide(
+                color: _accentCyan.withOpacity(0.14),
+                width: 1,
+              ),
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.45),
+                blurRadius: 14,
+                offset: const Offset(0, -4),
+              ),
+            ],
+          ),
+          child: Row(
+            children: [
+              // Previous Button
+              Expanded(
+                child: Opacity(
+                  opacity: currentIndex > 0 ? 1.0 : 0.35,
                   child: GestureDetector(
-                    onTap: (mode == "EXAM" || canGoNextInStudy)
-                        ? () => setState(() => currentIndex++)
+                    onTap: currentIndex > 0
+                        ? () => setState(() => currentIndex--)
                         : null,
-                    child: Column(
+                    child: Container(
+                      height: 46,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(14),
+                        color: Colors.white.withOpacity(0.06),
+                        border: Border.all(
+                          color: Colors.white.withOpacity(0.12),
+                        ),
+                      ),
+                      child: const Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(Icons.arrow_back_ios_new_rounded,
+                              color: Colors.white, size: 15),
+                          SizedBox(width: 6),
+                          Text(
+                            'Previous',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 14,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+
+              // Overview Grid Button (Exam Mode)
+              if (mode == "EXAM") ...[
+                const SizedBox(width: 10),
+                GestureDetector(
+                  onTap: showOverviewGrid,
+                  child: Container(
+                    height: 46,
+                    padding: const EdgeInsets.symmetric(horizontal: 14),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(14),
+                      color: _accentCyan.withOpacity(0.12),
+                      border: Border.all(
+                        color: _accentCyan.withOpacity(0.35),
+                      ),
+                    ),
+                    child: const Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Container(
-                          padding: const EdgeInsets.all(10),
-                          decoration: BoxDecoration(
-                              color: Colors.blueAccent, shape: BoxShape.circle),
-                          child: const Icon(Icons.arrow_forward_ios,
-                              color: Colors.white, size: 20),
+                        Icon(Icons.grid_view_rounded,
+                            color: _accentCyan, size: 18),
+                        SizedBox(width: 6),
+                        Text(
+                          'Grid',
+                          style: TextStyle(
+                            color: _accentCyan,
+                            fontSize: 13.5,
+                            fontWeight: FontWeight.w700,
+                          ),
                         ),
-                        const SizedBox(height: 5),
-                        const Text("Next",
-                            style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 12,
-                                fontWeight: FontWeight.bold)),
                       ],
                     ),
                   ),
-                )
-              else
-                ElevatedButton(
-                  onPressed: finishExam,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.green,
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 25, vertical: 12),
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(20)),
-                  ),
-                  child: const Text("Submit",
-                      style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold)),
                 ),
+              ],
+
+              const SizedBox(width: 10),
+
+              // Next or Submit/Finish Button
+              Expanded(
+                child: currentIndex < activeQuestions.length - 1
+                    ? Opacity(
+                        opacity:
+                            (mode == "EXAM" || canGoNextInStudy) ? 1.0 : 0.35,
+                        child: GestureDetector(
+                          onTap: (mode == "EXAM" || canGoNextInStudy)
+                              ? () => setState(() => currentIndex++)
+                              : null,
+                          child: Container(
+                            height: 46,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(14),
+                              gradient: const LinearGradient(
+                                colors: [_accentCyan, _accentBlue],
+                              ),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: _accentBlue.withOpacity(0.32),
+                                  blurRadius: 10,
+                                  offset: const Offset(0, 4),
+                                ),
+                              ],
+                            ),
+                            child: const Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Text(
+                                  'Next',
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                                SizedBox(width: 6),
+                                Icon(Icons.arrow_forward_ios_rounded,
+                                    color: Colors.white, size: 15),
+                              ],
+                            ),
+                          ),
+                        ),
+                      )
+                    : Opacity(
+                        opacity:
+                            (mode == "EXAM" || canGoNextInStudy) ? 1.0 : 0.35,
+                        child: GestureDetector(
+                          onTap: (mode == "EXAM" || canGoNextInStudy)
+                              ? () {
+                                  if (mode == "EXAM") {
+                                    finishExam();
+                                  } else {
+                                    setState(() => mode = "MENU");
+                                    _replayEntrance();
+                                  }
+                                }
+                              : null,
+                          child: Container(
+                            height: 46,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(14),
+                              gradient: const LinearGradient(
+                                colors: [_successEmerald, Color(0xFF059669)],
+                              ),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: _successEmerald.withOpacity(0.32),
+                                  blurRadius: 10,
+                                  offset: const Offset(0, 4),
+                                ),
+                              ],
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                const Icon(Icons.check_rounded,
+                                    color: Colors.white, size: 18),
+                                const SizedBox(width: 6),
+                                Text(
+                                  mode == "EXAM" ? 'Submit' : 'Finish',
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 14.5,
+                                    fontWeight: FontWeight.w800,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+              ),
             ],
           ),
         ),
@@ -1361,9 +2238,47 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
     return Container(
       width: widget.width ?? double.infinity,
       height: widget.height ?? double.infinity,
-      color: Colors.black, // General safe area background
-      child: SafeArea(
-        child: _buildCurrentScreen(),
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [_bgTop, _bgMid, _bgBottom],
+          stops: [0.0, 0.52, 1.0],
+        ),
+      ),
+      child: Stack(
+        children: [
+          Positioned(
+            top: -100,
+            right: -60,
+            child: Container(
+              width: 260,
+              height: 260,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: RadialGradient(
+                  colors: [
+                    _accentBlue.withOpacity(0.18),
+                    _accentCyan.withOpacity(0.05),
+                    Colors.transparent,
+                  ],
+                ),
+              ),
+            ),
+          ),
+          Positioned.fill(
+            child: IgnorePointer(
+              child: CustomPaint(
+                painter: _CockpitGridPainter(),
+              ),
+            ),
+          ),
+          SafeArea(
+            top: true,
+            bottom: true,
+            child: _buildCurrentScreen(),
+          ),
+        ],
       ),
     );
   }
@@ -1380,8 +2295,246 @@ class _A320ElectricalExamWidgetState extends State<A320ElectricalExamWidget> {
         return buildQuestionArea();
       default:
         return const Center(
-            child: Text("Error loading screen",
-                style: TextStyle(color: Colors.red)));
+          child: Text(
+            'Error loading screen',
+            style: TextStyle(color: Colors.redAccent),
+          ),
+        );
     }
   }
+}
+
+class _CockpitBackButton extends StatefulWidget {
+  final Future<void> Function() onTap;
+
+  const _CockpitBackButton({required this.onTap});
+
+  @override
+  State<_CockpitBackButton> createState() => _CockpitBackButtonState();
+}
+
+class _CockpitBackButtonState extends State<_CockpitBackButton> {
+  bool _isPressed = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTapDown: (_) => setState(() => _isPressed = true),
+      onTapUp: (_) => setState(() => _isPressed = false),
+      onTapCancel: () => setState(() => _isPressed = false),
+      onTap: () async => await widget.onTap(),
+      child: AnimatedScale(
+        scale: _isPressed ? 0.92 : 1.0,
+        duration: const Duration(milliseconds: 120),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 160),
+          width: 42,
+          height: 42,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(13),
+            color: _isPressed
+                ? const Color(0xFF38BDF8).withOpacity(0.18)
+                : Colors.white.withOpacity(0.06),
+            border: Border.all(
+              color: _isPressed
+                  ? const Color(0xFF38BDF8).withOpacity(0.65)
+                  : Colors.white.withOpacity(0.14),
+              width: 1.1,
+            ),
+          ),
+          child: const Center(
+            child: Icon(
+              Icons.arrow_back_ios_new_rounded,
+              color: Colors.white,
+              size: 18,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _CockpitModeCard extends StatefulWidget {
+  final String title;
+  final String badge;
+  final String description;
+  final IconData icon;
+  final Color accentColor;
+  final Color secondaryColor;
+  final VoidCallback onTap;
+
+  const _CockpitModeCard({
+    required this.title,
+    required this.badge,
+    required this.description,
+    required this.icon,
+    required this.accentColor,
+    required this.secondaryColor,
+    required this.onTap,
+  });
+
+  @override
+  State<_CockpitModeCard> createState() => _CockpitModeCardState();
+}
+
+class _CockpitModeCardState extends State<_CockpitModeCard> {
+  bool _isPressed = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTapDown: (_) => setState(() => _isPressed = true),
+      onTapUp: (_) => setState(() => _isPressed = false),
+      onTapCancel: () => setState(() => _isPressed = false),
+      onTap: widget.onTap,
+      child: AnimatedScale(
+        scale: _isPressed ? 0.975 : 1.0,
+        duration: const Duration(milliseconds: 130),
+        curve: Curves.easeOutQuad,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 160),
+          width: double.infinity,
+          padding: const EdgeInsets.all(18),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(20),
+            color: _isPressed
+                ? const Color(0xFF122340)
+                : const Color(0xFF0C172B).withOpacity(0.92),
+            border: Border.all(
+              color: _isPressed
+                  ? widget.accentColor.withOpacity(0.75)
+                  : widget.accentColor.withOpacity(0.30),
+              width: 1.3,
+            ),
+            boxShadow: [
+              BoxShadow(
+                color:
+                    widget.secondaryColor.withOpacity(_isPressed ? 0.25 : 0.14),
+                blurRadius: 18,
+                offset: const Offset(0, 6),
+              ),
+              BoxShadow(
+                color: Colors.black.withOpacity(0.35),
+                blurRadius: 12,
+                offset: const Offset(0, 4),
+              ),
+            ],
+          ),
+          child: Row(
+            children: [
+              Container(
+                width: 50,
+                height: 50,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(15),
+                  gradient: LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [widget.accentColor, widget.secondaryColor],
+                  ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: widget.accentColor.withOpacity(0.3),
+                      blurRadius: 10,
+                      offset: const Offset(0, 4),
+                    ),
+                  ],
+                ),
+                child: Icon(
+                  widget.icon,
+                  color: Colors.white,
+                  size: 25,
+                ),
+              ),
+              const SizedBox(width: 15),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 3,
+                      ),
+                      decoration: BoxDecoration(
+                        color: widget.accentColor.withOpacity(0.13),
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      child: Text(
+                        widget.badge,
+                        style: TextStyle(
+                          color: widget.accentColor,
+                          fontSize: 9.5,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: 0.9,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      widget.title,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 18,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      widget.description,
+                      style: TextStyle(
+                        color: Colors.white.withOpacity(0.68),
+                        fontSize: 12.5,
+                        height: 1.4,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 10),
+              Container(
+                width: 34,
+                height: 34,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Colors.white.withOpacity(0.06),
+                  border: Border.all(
+                    color: widget.accentColor.withOpacity(0.35),
+                  ),
+                ),
+                child: Icon(
+                  Icons.arrow_forward_rounded,
+                  color: widget.accentColor,
+                  size: 18,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _CockpitGridPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final Paint linePaint = Paint()
+      ..color = const Color(0xFF38BDF8).withOpacity(0.03)
+      ..strokeWidth = 1.0
+      ..style = PaintingStyle.stroke;
+
+    const double step = 44.0;
+    for (double x = 0; x < size.width; x += step) {
+      canvas.drawLine(Offset(x, 0), Offset(x, size.height), linePaint);
+    }
+    for (double y = 0; y < size.height; y += step) {
+      canvas.drawLine(Offset(0, y), Offset(size.width, y), linePaint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
